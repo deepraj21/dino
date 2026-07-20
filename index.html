@@ -16,6 +16,14 @@
 <meta name="twitter:title" content="Check out the cool hidden game from Google Chrome!">
 <meta name="twitter:description" content="Check out the cool hidden game from Google Chrome!">
 <meta name="twitter:image:src" content="http://img.thecodepost.org/2015/01/trex.png">
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('embed') || window.self !== window.top) {
+      document.documentElement.setAttribute('data-embed', 'true');
+    }
+  })();
+</script>
 <script src="https://apis.google.com/js/platform.js" async defer></script>
 
 	<!--script type="text/javascript" src="a.js"></script-->
@@ -2536,10 +2544,63 @@ html[subframe] body {
     margin-top: 30px;
   }
 }
+
+html[data-embed="true"],
+html[data-embed="true"] body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 150px;
+  min-height: 150px;
+  max-height: 150px;
+  font-size: 16px;
+  background: #f7f7f7;
+}
+
+html[data-embed="true"] .interstitial-wrapper,
+html[data-embed="true"] .offline .interstitial-wrapper {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  width: 100%;
+  height: 150px;
+  line-height: 1;
+}
+
+html[data-embed="true"] .runner-container,
+html[data-embed="true"] .offline .runner-container {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  max-width: none !important;
+  height: 150px;
+  overflow: hidden;
+}
+
+html[data-embed="true"] .runner-canvas,
+html[data-embed="true"] .offline .runner-canvas {
+  position: relative;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  height: 150px;
+}
+
+html[data-embed="true"] .icon-offline,
+html[data-embed="true"] .controller {
+  display: none !important;
+}
 </style>
 </head>
 
 <body id="t">
+<script>
+  if (document.documentElement.hasAttribute('data-embed')) {
+    document.body.classList.add('offline');
+  }
+</script>
 <script>
   window.fbAsyncInit = function() {
     FB.init({
@@ -2585,7 +2646,10 @@ html[subframe] body {
   </div>
 
   <script type="text/javascript">
-    if (navigator.userAgent.toLowerCase().indexOf('chrome') > -1) {
+    if (
+      navigator.userAgent.toLowerCase().indexOf('chrome') > -1 ||
+      document.documentElement.hasAttribute('data-embed')
+    ) {
       new Runner('.interstitial-wrapper');
     } else {
       document.getElementById("main-frame-notchrome").style.display="";
