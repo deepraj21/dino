@@ -1129,7 +1129,7 @@
     this.canvas = canvas;
     this.canvasCtx = canvas.getContext('2d');
     this.image = image;
-    this.xPos = 0;
+    this.xPos = document.documentElement.hasAttribute('data-embed') ? 24 : 0;
     this.yPos = 0;
     // Position when on the ground.
     this.groundYPos = 0;
@@ -2646,6 +2646,9 @@ html[data-embed="true"] .controller {
   </div>
 
   <script type="text/javascript">
+    if (document.documentElement.hasAttribute('data-embed')) {
+      Trex.config.START_X_POS = 96;
+    }
     if (
       navigator.userAgent.toLowerCase().indexOf('chrome') > -1 ||
       document.documentElement.hasAttribute('data-embed')
