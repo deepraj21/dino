@@ -1167,6 +1167,10 @@
     START_X_POS: 50,
     WIDTH: 44
     };
+
+    if (document.documentElement.hasAttribute('data-embed')) {
+      Trex.config.START_X_POS = 96;
+    }
     /**
     * Used in collision detection.
     * @type {Array.<CollisionBox>}
@@ -2646,9 +2650,6 @@ html[data-embed="true"] .controller {
   </div>
 
   <script type="text/javascript">
-    if (document.documentElement.hasAttribute('data-embed')) {
-      Trex.config.START_X_POS = 96;
-    }
     if (
       navigator.userAgent.toLowerCase().indexOf('chrome') > -1 ||
       document.documentElement.hasAttribute('data-embed')
